@@ -1,0 +1,20 @@
+# Node / Angular
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.angular/
+Frontend/.vscode/
+
+# Python / Django
+Backend/.venv/
+Backend/__pycache__/
+Backend/**/*.pyc
+Backend/db.sqlite3
+Backend/media/
+Backend/django_db
+
+# Entornos
+*.env
+
+# IDE
+.idea/
+.vscode/
