@@ -1,0 +1,57 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Sistema de Gestión</h1>
+      <p>Inicie sesión para continuar</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input
+          type="text"
+          id="username"
+          [value]="username()"
+          (input)="username.set($any($event.target).value)"
+          placeholder="Ingrese su usuario"
+          [disabled]="loading()"
+          required
+        />
+  <small class="hint">Usuario demo: admin</small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          [value]="password()"
+          (input)="password.set($any($event.target).value)"
+          placeholder="Ingrese su contraseña"
+          [disabled]="loading()"
+          required
+        />
+  <small class="hint">Contraseña demo: admin123</small>
+      </div>
+
+      @if (error()) {
+        <div class="error-message">
+          {{ error() }}
+        </div>
+      }
+
+      <button type="submit" [disabled]="loading()" class="btn-login">
+        @if (loading()) {
+          <span>Iniciando sesión...</span>
+        } @else {
+          <span>Iniciar Sesión</span>
+        }
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>Sistema de Gestión de Ventas y Rutas</p>
+      <small>&copy; 2025 - Todos los derechos reservados</small>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="layout-container">
+  <!-- Sidebar -->
+  <aside [class.closed]="!sidebarOpen" class="sidebar">
+    <div class="sidebar-header">
+      <h2>Sistema Gestión</h2>
+      <button class="toggle-btn" (click)="toggleSidebar()">
+        {{ sidebarOpen ? '◀' : '▶' }}
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of menuItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          class="nav-item"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          @if (sidebarOpen) {
+            <span class="nav-label">{{ item.label }}</span>
+          }
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <!-- Main content area -->
+  <div class="main-container">
+    <!-- Top navbar -->
+    <header class="navbar">
+      <div class="navbar-content">
+        <h1 class="page-title">Sistema de Gestión de Ventas y Rutas</h1>
+        
+        <div class="navbar-actions">
+          @if (authService.currentUser(); as user) {
+            <div class="user-info">
+              <span class="user-icon">👤</span>
+              <div class="user-details">
+                <span class="user-name">{{ user.name }}</span>
+                <small class="user-role">{{ user.role }}</small>
+              </div>
+            </div>
+          }
+          
+          <button class="btn-logout" (click)="logout()">
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

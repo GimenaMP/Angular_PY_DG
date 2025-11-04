@@ -1,0 +1,169 @@
+<div class="clientes-container">
+  <div class="page-header">
+    <div>
+      <h1>Gestión de Clientes</h1>
+      <p>Administre la información de sus clientes y su estatus de crédito</p>
+    </div>
+    <button class="btn btn-primary" (click)="openForm()">
+      ➕ Nuevo Cliente
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Buscar por NIT, nombre o correo..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value); onSearch()"
+      class="search-input"
+    />
+  </div>
+
+  <!-- Clients Table -->
+  @if (loading()) {
+    <div class="loading">Cargando clientes...</div>
+  } @else {
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>NIT</th>
+            <th>Nombre</th>
+            <th>Dirección</th>
+            <th>Correo</th>
+            <th>Estatus Crédito</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cliente of filteredClientes(); track cliente.id) {
+            <tr>
+              <td>{{ cliente.nit }}</td>
+              <td>{{ cliente.nombre }}</td>
+              <td>{{ cliente.direccion }}</td>
+              <td>{{ cliente.correoElectronico }}</td>
+              <td>
+                <span class="badge" [class]="'badge-' + cliente.estatusCredito">
+                  {{ cliente.estatusCredito }} - 
+                  {{ getEstatusCreditoInfo(cliente.estatusCredito)?.diasCredito }} días
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn-icon" (click)="openForm(cliente)" title="Editar">
+                    ✏️
+                  </button>
+                  <button class="btn-icon btn-danger" (click)="deleteCliente(cliente)" title="Eliminar">
+                    🗑️
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-message">
+                No se encontraron clientes
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Form Modal -->
+  @if (showForm()) {
+    <div class="modal-overlay" (click)="closeForm()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ editMode() ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+          <button class="close-btn" (click)="closeForm()">✕</button>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nit">NIT *</label>
+              <input
+                type="text"
+                id="nit"
+                [(ngModel)]="currentCliente.nit"
+                name="nit"
+                placeholder="Ej: 12345678"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="nombre">Nombre *</label>
+              <input
+                type="text"
+                id="nombre"
+                [(ngModel)]="currentCliente.nombre"
+                name="nombre"
+                placeholder="Nombre del cliente"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="direccion">Dirección *</label>
+            <input
+              type="text"
+              id="direccion"
+              [(ngModel)]="currentCliente.direccion"
+              name="direccion"
+              placeholder="Dirección completa"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo Electrónico *</label>
+              <input
+                type="email"
+                id="email"
+                [(ngModel)]="currentCliente.correoElectronico"
+                name="email"
+                placeholder="correo@ejemplo.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="estatus">Estatus de Crédito *</label>
+              <select
+                id="estatus"
+                [(ngModel)]="currentCliente.estatusCredito"
+                name="estatus"
+                required
+              >
+                @for (estatus of estatusOptions; track estatus.codigo) {
+                  <option [value]="estatus.codigo">
+                    {{ estatus.codigo }} - {{ estatus.descripcion }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+
+          @if (error()) {
+            <div class="error-message">{{ error() }}</div>
+          }
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeForm()">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="loading()">
+              {{ loading() ? 'Guardando...' : 'Guardar' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

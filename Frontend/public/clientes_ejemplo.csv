@@ -1,0 +1,4 @@
+nit,nombre,direccion,correo_electronico,estatus_credito
+1234567-8,Supermercado La Esperanza,Calzada Roosevelt zona 7,compras@esperanza.com,al_dia
+2654234-5,Distribuidora S.A.,7a avenida 12-45 zona 9,ventas@distribuidora.com,atrasado
+7546321-0,Abastecedora Central,3a avenida 4-10 zona 1,contacto@abastecedora.com,al_dia
